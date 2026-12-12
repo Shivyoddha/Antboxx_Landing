@@ -3,28 +3,13 @@ import { motion } from 'framer-motion';
 
 const Integrations = () => {
   const integrations = [
-    {
-      id: 1,
-      title: "Microsoft Teams Integration",
-      description: "Chat about emails directly in Teams. Convert email threads to Teams discussions with one click.",
-      icon: "💬"
-    },
-    {
-      id: 2,
-      title: "JIRA Project Management",
-      description: "Turn email action items into JIRA tickets automatically. Keep projects moving without manual entry.",
-      icon: "✏️"
-    },
-    {
-      id: 3,
-      title: "Google Workspace Sync",
-      description: "Sync with Gmail, Google Calendar, and Drive. Automate workflows between your favorite Google tools.",
-      icon: "📁"
-    }
+    { id: 1, title: "Start with Gmail", description: "Connect a Gmail account and choose how much email history to import. Access depends on your Google permissions and workspace configuration.", icon: "01" },
+    { id: 2, title: "Connect Google Calendar separately", description: "Calendar access is an optional connection with its own permissions. You can start with email alone.", icon: "02" },
+    { id: 3, title: "Check provider availability", description: "Outlook and general IMAP/SMTP support are not available for this initial offering. Ask us about your provider before planning a switch.", icon: "03" }
   ];
 
   return (
-    <section className="integrations-section">
+    <section id="connections" className="integrations-section">
       <div className="integrations-content">
         <motion.h2 
           className="integrations-title"
@@ -33,7 +18,7 @@ const Integrations = () => {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          Seamlessly Integrates With Your Workflow
+          Connections with clear boundaries
         </motion.h2>
         
         <motion.p 
@@ -43,7 +28,7 @@ const Integrations = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          Stop switching between apps. Antboxx connects with tools your team already uses.
+          Start with the connections supported by the current desktop workflow.
         </motion.p>
 
         <motion.div 

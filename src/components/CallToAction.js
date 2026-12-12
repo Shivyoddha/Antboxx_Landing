@@ -23,7 +23,7 @@ const CallToAction = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          Get Started with Antboxx Today
+          Let’s talk about your inbox workflow
         </motion.h2>
         
         <motion.p
@@ -33,7 +33,7 @@ const CallToAction = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          Transform your inbox with Antboxx sorting, effortless organization, and smarter workflows built for focus.
+          Tell us how you handle email today and what your team needs from Antboxx.
         </motion.p>
         
         <motion.div
@@ -43,8 +43,8 @@ const CallToAction = () => {
           transition={{ duration: 0.6, delay: 0.4 }}
           viewport={{ once: true }}
         >
-          <button className="cta-btn-primary" style={{borderRadius: '32px'}}>Start Private Beta</button>
-          <button className="cta-btn-secondary" style={{borderRadius: '32px'}}>Request Enterprise Demo</button>
+          <a className="cta-btn-primary" href="#contact">Request access</a>
+          <a className="cta-btn-secondary" href="#faq">Read the FAQ</a>
         </motion.div>
       </div>
     </section>

@@ -1,18 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 
 const Hero = () => {
-  const [isLoading, setIsLoading] = useState(true);
-  const chipText = "Modernize The Way You Manage Your Inbox";
-  const titleText = "Where Email Privacy Meets Effortless Productivity And Focus.";
-  const subtitleText = "The Only Email Client With Local AI Processing. Get 10x More Productive While Keeping Your data Completely Private.";
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, []);
+  const chipText = "Email, teamwork, and optional local AI";
+  const titleText = "Keep every conversation moving.";
+  const subtitleText = "Bring Gmail conversations, shared inboxes, and follow-up tasks into one desktop workspace. Use optional on-device AI to help summarize email and suggest next actions.";
 
   const textContainerVariants = {
     hidden: { opacity: 0 },
@@ -42,23 +34,6 @@ const Hero = () => {
     }
   };
 
-  if (isLoading) {
-    return (
-      <section id="home" className="hero" aria-label="Loading hero section">
-        <div className="hero-content">
-          <div className="loading-skeleton">
-            <div className="skeleton-chip"></div>
-            <div className="skeleton-title"></div>
-            <div className="skeleton-subtitle"></div>
-            <div className="skeleton-buttons">
-              <div className="skeleton-button"></div>
-              <div className="skeleton-button"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-    );
-  }
 
   return (
     <section id="home" className="hero" aria-label="Hero section with main value proposition">
@@ -81,15 +56,14 @@ const Hero = () => {
           variants={textContainerVariants}
           initial="hidden"
           animate="visible"
-          aria-label="Main headline about email privacy and productivity"
         >
           {titleText.split(" ").map((word, index) => (
             <motion.span
               key={index}
               variants={wordVariants}
-              style={{ display: 'inline-block', marginRight: '0.3em' }}
+              style={{ display: 'inline-block', whiteSpace: 'pre-wrap' }}
             >
-              {word}
+              {word}{' '}
             </motion.span>
           ))}
         </motion.h1>
@@ -98,34 +72,21 @@ const Hero = () => {
           variants={textContainerVariants}
           initial="hidden"
           animate="visible"
-          aria-label="Product description about local AI processing"
         >
           {subtitleText.split(" ").map((word, index) => (
             <motion.span
               key={index}
               variants={wordVariants}
-              style={{ display: 'inline-block', marginRight: '0.3em' }}
+              style={{ display: 'inline-block', whiteSpace: 'pre-wrap' }}
             >
-              {word}
+              {word}{' '}
             </motion.span>
           ))}
         </motion.p>
         
         <div className="hero-buttons" role="group" aria-label="Call to action buttons">
-          <button 
-            className="btn-primary" 
-            style={{borderRadius: '32px'}}
-            aria-label="Start private beta program"
-          >
-            Start Private Beta
-          </button>
-          <button 
-            className="btn-secondary" 
-            style={{borderRadius: '32px'}}
-            aria-label="Request enterprise demo"
-          >
-            Request Enterprise Demo
-          </button>
+          <a className="btn-primary" href="#contact">Request access</a>
+          <a className="btn-secondary" href="#features">Explore the workflow</a>
         </div>
       </div>
     </section>

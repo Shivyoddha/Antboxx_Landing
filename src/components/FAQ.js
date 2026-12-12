@@ -6,26 +6,12 @@ const FAQ = () => {
   const [openIndex, setOpenIndex] = useState(0); // First question open by default
 
   const faqData = [
-    {
-      question: "How is this different from Gmail or Outlook?",
-      answer: "Unlike traditional email clients, Antboxx provides AI-powered intelligence while keeping all processing local to your device. Your data never touches external AI servers."
-    },
-    {
-      question: "What email providers does Antboxx support?",
-      answer: "We support Gmail, Outlook, Apple Mail, and any IMAP/SMTP email provider. Integration is seamless and secure."
-    },
-    {
-      question: "Is my email data really private?",
-      answer: "Yes, absolutely. All AI processing happens locally on your device. Your emails never leave your computer, ensuring complete privacy and security."
-    },
-    {
-      question: "Do you offer enterprise deployment?",
-      answer: "Yes, we offer enterprise solutions with advanced security features, centralized management, and custom deployment options for large organizations."
-    },
-    {
-      question: "How does local AI processing work?",
-      answer: "Our local AI engine runs entirely on your device, analyzing your emails without sending any data to external servers. This ensures maximum privacy while providing intelligent email management."
-    }
+    { question: "What is Antboxx for?", answer: "Antboxx is a desktop email workspace that brings Gmail conversations, team collaboration, and follow-up tasks together, with optional local AI assistance." },
+    { question: "Which email providers can I use?", answer: "Start with Gmail. Outlook and general IMAP/SMTP support are not available for this initial offering. Confirm your account and deployment requirements with us before switching." },
+    { question: "Where is my email data processed and stored?", answer: "Antboxx services synchronize email and store encrypted message content in object storage using server-held encryption keys. The desktop also keeps an encrypted local cache. This is not end-to-end encryption or a zero-knowledge service; emails do not stay exclusively on your computer." },
+    { question: "What does local AI mean?", answer: "When enabled and configured, Antboxx runs its email AI models on your device rather than sending email content to a cloud LLM. Generated summaries can sync through Antboxx services. Local processing applies to AI inference, not all synchronization, storage, or collaboration. Model downloads, setup, and available device resources are required." },
+    { question: "Can I use email without local AI or Calendar?", answer: "Yes. Local AI is optional, and Google Calendar is connected separately. You can begin with email and confirm additional capabilities with the Antboxx team." },
+    { question: "How do I get access or discuss a deployment?", answer: "Use the contact section to discuss access, pricing, supported devices, and deployment requirements. Availability and scope should be confirmed with the team." }
   ];
 
   const toggleFAQ = (index) => {
@@ -52,7 +38,7 @@ const FAQ = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          Get answers to your questions about Antboxx's features, pricing, and how it streamlines your outreach.
+          Understand the workflow, supported connections, and how your data is handled.
         </motion.p>
         
         <motion.div
@@ -66,22 +52,22 @@ const FAQ = () => {
             <div
               key={index}
               className={`faq-item ${openIndex === index ? 'open' : ''}`}
-              onClick={() => toggleFAQ(index)}
             >
-              <div className="faq-question">
-                <h3>{item.question}</h3>
-                <div className="faq-icon">
+              <button type="button" className="faq-question" onClick={() => toggleFAQ(index)} aria-expanded={openIndex === index} aria-controls={`faq-answer-${index}`}>
+                <span className="faq-question-text">{item.question}</span>
+                <span className="faq-icon">
                   {openIndex === index ? (
                     <ChevronUp size={20} color="#64748b" />
                   ) : (
                     <ChevronDown size={20} color="#64748b" />
                   )}
-                </div>
-              </div>
+                </span>
+              </button>
               
               <AnimatePresence>
                 {openIndex === index && (
                   <motion.div
+                    id={`faq-answer-${index}`}
                     className="faq-answer"
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
